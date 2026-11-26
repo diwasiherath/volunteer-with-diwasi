@@ -145,11 +145,16 @@ export function mapRowToReview(row: Record<string, string>, index: number): Volu
   const rawTrack = findVal(["track", "project", "program", "module"]);
   // Try to match track name or track ID
   let trackId = "school-dev";
-  const lowerTrack = rawTrack.toLowerCase();
-  for (const [id, name] of Object.entries(TRACK_NAMES)) {
-    if (lowerTrack.includes(id) || lowerTrack.includes(name.toLowerCase())) {
-      trackId = id;
-      break;
+  const lowerTrack = rawTrack.toLowerCase().trim();
+  const formMatch = REVIEW_TRACK_OPTIONS.find(o => o.label.toLowerCase() === lowerTrack);
+  if (formMatch) {
+    trackId = formMatch.trackId;
+  } else {
+    for (const [id, name] of Object.entries(TRACK_NAMES)) {
+      if (lowerTrack.includes(id) || lowerTrack.includes(name.toLowerCase())) {
+        trackId = id;
+        break;
+      }
     }
   }
 
@@ -160,8 +165,13 @@ export function mapRowToReview(row: Record<string, string>, index: number): Volu
     try {
       // Just extract YYYY-MM-DD from timestamp
       const match = dateRaw.match(/^(\d{4}[-/]\d{1,2}[-/]\d{1,2})|(\d{1,2}[-/]\d{1,2}[-/]\d{4})/);
-      if (match) {
-        date = match[0].replace(/\//g, "-");
+      if (match && match[1]) {
+        const [y, m, d] = match[1].split(/[-/]/);
+        date = `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}`;
+      } else if (match) {
+        // Google Sheets timestamps are M/D/YYYY — normalise to YYYY-MM-DD so they sort
+        const [m, d, y] = match[0].split(/[-/]/);
+        date = `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}`;
       } else {
         // Fallback to simpler parse or just date
         const d = new Date(dateRaw);
@@ -284,6 +294,56 @@ export function updateReviewApproval(id: string, approved: boolean) {
 export function resetLocalReviews() {
   if (typeof window === "undefined") return;
   localStorage.setItem(LKEY_REVIEWS, JSON.stringify(DEFAULT_REVIEWS));
+}
+
+// ---------------------------------------------------------------------------
+// Visitor review submission (no database)
+// The site's own form posts straight into the Google Form, which writes a row
+// into the linked Google Sheet. The reviews list reads that same sheet back.
+// ---------------------------------------------------------------------------
+const FORM_RESPONSE_URL = DEFAULT_FORM_URL.split("?")[0].replace(/\/viewform$/, "/formResponse");
+
+const FORM_FIELDS = {
+  name: "entry.306611194",
+  country: "entry.323814378",
+  track: "entry.306796964",
+  rating: "entry.207406583",
+  story: "entry.1376746263",
+};
+
+// Must match the Google Form's "Project Track" choices exactly
+export const REVIEW_TRACK_OPTIONS: { label: string; trackId: string }[] = [
+  { label: "School Development", trackId: "school-dev" },
+  { label: "Paddy Field Experience", trackId: "paddy-field" },
+  { label: "Monk English", trackId: "monk-english" },
+  { label: "Ayurvedic Wellness", trackId: "ayurveda-wellness" },
+  { label: "Bakery Volunteering", trackId: "bakery-food" },
+];
+
+export interface ReviewSubmission {
+  name: string;
+  country: string;
+  trackLabel: string;
+  rating: number;
+  story: string;
+}
+
+export async function submitReview(data: ReviewSubmission): Promise<void> {
+  const body = new URLSearchParams({
+    [FORM_FIELDS.name]: data.name.trim(),
+    [FORM_FIELDS.country]: data.country.trim(),
+    [FORM_FIELDS.track]: data.trackLabel,
+    [FORM_FIELDS.rating]: String(data.rating),
+    [FORM_FIELDS.story]: data.story.trim(),
+  });
+  // Google Forms doesn't send CORS headers, so the response is opaque.
+  // A network failure still throws, which is what we surface to the visitor.
+  await fetch(FORM_RESPONSE_URL, { method: "POST", mode: "no-cors", body });
+}
+
+export function sortReviewsNewestFirst(reviews: VolunteerReview[]): VolunteerReview[] {
+  // Sheet rows are oldest-first; reverse so same-day reviews also show newest first
+  return [...reviews].reverse().sort((a, b) => b.date.localeCompare(a.date));
 }
 
 // Main function to fetch approved reviews

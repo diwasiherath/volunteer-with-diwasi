@@ -8,6 +8,7 @@ import Hero from "@/components/Hero";
 import MapSection from "@/components/MapSection";
 import TrackCard from "@/components/TrackCard";
 import Footer from "@/components/Footer";
+import ReviewSection from "@/components/ReviewSection";
 
 export default function Home() {
   // IntersectionObserver for scroll reveal animations (Firefox / general fallback)
@@ -232,6 +233,9 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      {/* Visitor Reviews */}
+      <ReviewSection limit={3} />
 
       {/* Are You Looking for More Than a Holiday? */}
       <section className="section-container reveal" style={{ textAlign: "center", maxWidth: "700px" }}>

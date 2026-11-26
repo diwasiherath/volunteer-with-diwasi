@@ -4,7 +4,8 @@ import { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { VolunteerReview } from "@/types";
-import { fetchApprovedReviews, saveLocalReview, TRACK_NAMES, DEFAULT_FORM_URL, cleanGoogleFormUrl } from "@/lib/reviews";
+import { fetchApprovedReviews, sortReviewsNewestFirst, TRACK_NAMES } from "@/lib/reviews";
+import ReviewForm from "@/components/ReviewForm";
 
 
 export default function ReviewsPage() {
@@ -26,7 +27,7 @@ export default function ReviewsPage() {
 
   const loadData = async () => {
     setLoading(true);
-    const data = await fetchApprovedReviews();
+    const data = sortReviewsNewestFirst(await fetchApprovedReviews());
     setReviews(data);
     
     // Calculate stats
@@ -567,21 +568,7 @@ export default function ReviewsPage() {
               Submit Volunteer Review
             </h2>
 
-            <div style={{ minHeight: "450px" }}>
-              <iframe 
-                src={cleanGoogleFormUrl(DEFAULT_FORM_URL)}
-                title="Submit Volunteer Review"
-                style={{
-                  width: "100%",
-                  height: "550px",
-                  border: "none",
-                  borderRadius: "8px",
-                  background: "var(--white)"
-                }}
-              >
-                Loading form...
-              </iframe>
-            </div>
+            <ReviewForm onDone={() => setIsModalOpen(false)} />
           </div>
         </div>
       )}
