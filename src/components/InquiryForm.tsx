@@ -4,6 +4,7 @@ import { useState } from "react";
 
 const SUBJECTS = [
   "General question",
+  "Volunteer application",
   "Volunteer projects",
   "Pricing & packages",
   "Accommodation / host family",
@@ -11,8 +12,13 @@ const SUBJECTS = [
   "Other",
 ];
 
-export default function InquiryForm() {
-  const [form, setForm] = useState({ name: "", email: "", phone: "", subject: SUBJECTS[0], message: "", website: "" });
+interface InquiryFormProps {
+  defaultSubject?: string;
+}
+
+export default function InquiryForm({ defaultSubject = SUBJECTS[0] }: InquiryFormProps) {
+  const emptyForm = { name: "", email: "", phone: "", subject: defaultSubject, message: "", website: "" };
+  const [form, setForm] = useState(emptyForm);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
 
@@ -58,7 +64,7 @@ export default function InquiryForm() {
           type="button"
           className="btn-outline"
           onClick={() => {
-            setForm({ name: "", email: "", phone: "", subject: SUBJECTS[0], message: "", website: "" });
+            setForm(emptyForm);
             setStatus("idle");
           }}
         >

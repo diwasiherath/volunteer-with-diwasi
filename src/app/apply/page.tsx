@@ -3,6 +3,7 @@
 import { useState, FormEvent } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import InquiryForm from "@/components/InquiryForm";
 
 // Configure your Google Form URL here. 
 // If it contains the placeholder 'example_apply_form_id', the page will display the native Application Wizard instead.
@@ -435,7 +436,19 @@ export default function ApplicationWizard() {
                     Download Form
                   </a>
                 </div>
-              </div>            </div>
+              </div>
+            </div>
+
+            {/* Apply Now — inquiry form (sent via Gmail API, see /api/inquiry) */}
+            <section id="apply-now" style={{ marginTop: "80px", textAlign: "center" }}>
+              <h2 className="section-title">Apply Now</h2>
+              <p className="section-subtitle">
+                Tell us about yourself, your dates and which project interests you — we&apos;ll reply by email with the next steps.
+              </p>
+              <div className="rs-form-card" style={{ maxWidth: "760px", marginTop: 0, textAlign: "left" }}>
+                <InquiryForm defaultSubject="Volunteer application" />
+              </div>
+            </section>
           </main>
         </div>
 
