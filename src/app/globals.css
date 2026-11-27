@@ -3389,3 +3389,11 @@ textarea:user-valid {
   .ap-form-card { padding: 24px 16px; border-radius: var(--border-radius-md); }
   .ap-side-card { padding: 22px 18px; }
 }
+.ap-nok-steps {
+  margin: -6px 0 20px;
+  padding-left: 18px;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--gray-700);
+}
+.ap-nok-steps a { color: var(--primary); font-weight: 600; word-break: break-all; }
