@@ -2,9 +2,9 @@ import path from "path";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "export",
+  // Static export removed: the inquiry form needs a server route (/api/inquiry) to send mail via Gmail.
   images: {
-    unoptimized: true, // Required for static export
+    unoptimized: true,
   },
   turbopack: {
     root: path.resolve(__dirname),

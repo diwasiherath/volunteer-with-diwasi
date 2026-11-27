@@ -1,88 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-
-const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdgNzmUgKlDBuQHjnT_lVHbx_dqvTK9youBiMiPRrCZCMpzGA/viewform?usp=header";
+import InquiryForm from "@/components/InquiryForm";
 
 export default function ContactPage() {
-  const [showForm, setShowForm] = useState<boolean>(false);
-
-
-  if (showForm) {
-    return (
-      <>
-        <Navbar currentPage="contact" />
-        
-        <div style={{ maxWidth: "900px", margin: "40px auto 0 auto", padding: "0 20px" }}>
-          <button
-            onClick={() => setShowForm(false)}
-            style={{
-              background: "none",
-              border: "none",
-              color: "#0056b3",
-              fontSize: "1rem",
-              fontWeight: "700",
-              cursor: "pointer",
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "8px",
-              marginBottom: "20px",
-              transition: "transform 0.2s ease, color 0.2s ease"
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.transform = "translateX(-4px)";
-              e.currentTarget.style.color = "#004085";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.transform = "translateX(0)";
-              e.currentTarget.style.color = "#0056b3";
-            }}
-          >
-            ← Back to Contact Information
-          </button>
-        </div>
-
-        <div className="page-header" style={{ marginTop: 0, textAlign: "center", padding: "20px 20px 40px" }}>
-          <h1 style={{ fontSize: "2.8rem", fontWeight: "800", marginBottom: "16px", letterSpacing: "-0.5px", background: "linear-gradient(135deg, var(--dark) 30%, #0056b3 90%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
-            Send Us a Message
-          </h1>
-          <p style={{ maxWidth: "780px", margin: "0 auto", color: "var(--gray-600)", fontSize: "1.15rem", lineHeight: "1.65" }}>
-            Have questions or want to customize your stay? Send us a message directly via our online form.
-          </p>
-        </div>
-
-        <main className="app-container" style={{ maxWidth: "900px", margin: "0 auto 100px", padding: "0 20px" }}>
-          <div className="reveal is-visible" style={{
-            backgroundColor: "var(--white)",
-            padding: "20px",
-            borderRadius: "12px",
-            boxShadow: "0 10px 30px rgba(0,0,0,0.05)",
-            border: "1px solid var(--gray-200)",
-            overflow: "hidden"
-          }}>
-            <iframe 
-              src={GOOGLE_FORM_URL}
-              title="Send Us a Message Form"
-              style={{
-                width: "100%",
-                height: "1400px",
-                border: "none",
-                borderRadius: "8px",
-                display: "block"
-              }}
-            >
-              Loading Message Form…
-            </iframe>
-          </div>
-        </main>
-
-        <Footer />
-      </>
-    );
-  }
 
   return (
     <>
@@ -620,90 +543,8 @@ export default function ContactPage() {
               Have questions or want to customize your stay? Get in touch with our team directly.
             </p>
 
-            <div style={{ maxWidth: "860px", margin: "0 auto" }}>
-              <div 
-                className="dashboard-card primary-card reveal is-visible"
-                onClick={() => setShowForm(true)}
-                style={{
-                  backgroundColor: "rgba(255, 255, 255, 0.9)",
-                  backdropFilter: "blur(20px)",
-                  WebkitBackdropFilter: "blur(20px)",
-                  border: "3px solid #0056b3",
-                  borderRadius: "20px",
-                  padding: "48px 36px",
-                  boxShadow: "0 15px 35px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.02)",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  minHeight: "360px",
-                  textAlign: "left",
-                  cursor: "pointer"
-                }}
-              >
-                <div>
-                  {/* Header Info */}
-                  <div style={{ display: "flex", alignItems: "center", gap: "24px", marginBottom: "28px", marginTop: "10px" }}>
-                    {/* Icon */}
-                    <div style={{
-                      background: "linear-gradient(135deg, #0056b3, #0088ff)",
-                      width: "60px",
-                      height: "60px",
-                      borderRadius: "14px",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      flexShrink: 0,
-                      boxShadow: "0 8px 20px rgba(0, 86, 179, 0.25)"
-                    }}>
-                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                        <polyline points="22,6 12,13 2,6"/>
-                      </svg>
-                    </div>
-                    {/* Title */}
-                    <h3 style={{ fontSize: "1.8rem", fontWeight: "800", color: "var(--dark)", margin: 0, lineHeight: "1.3", letterSpacing: "-0.2px" }}>
-                      Send Us a Message
-                    </h3>
-                  </div>
-
-                  {/* Description */}
-                  <p style={{ color: "var(--gray-700)", fontSize: "1.1rem", lineHeight: "1.7", marginBottom: "36px" }}>
-                    Have questions or want to customize your stay? Send us a message directly via our online form. Quick and convenient way to start your journey with us.
-                  </p>
-                </div>
-
-                {/* Action Button */}
-                <div>
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setShowForm(true);
-                    }}
-                    className="action-btn"
-                    style={{
-                      backgroundColor: "#0056b3",
-                      color: "var(--white)",
-                      border: "none",
-                      padding: "14px 32px",
-                      fontSize: "0.95rem",
-                      fontWeight: "700",
-                      borderRadius: "50px",
-                      cursor: "pointer",
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "10px",
-                      boxShadow: "0 4px 15px rgba(0, 86, 179, 0.25)"
-                    }}
-                  >
-                    Access Link
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                      <polyline points="15 3 21 3 21 9"/>
-                      <line x1="10" y1="14" x2="21" y2="3"/>
-                    </svg>
-                  </button>
-                </div>
-              </div>
+            <div className="rs-form-card" style={{ maxWidth: "760px", marginTop: 0, textAlign: "left" }}>
+              <InquiryForm />
             </div>
           </section>
         </main>
