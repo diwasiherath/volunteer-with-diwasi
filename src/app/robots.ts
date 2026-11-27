@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: "/admin",
+        disallow: ["/admin", "/api/"],
       },
     ],
     sitemap: "https://volunteerworkinsrilanka.com/sitemap.xml",
