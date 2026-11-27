@@ -8,12 +8,37 @@ import Footer from "@/components/Footer";
 import { getAllPosts } from "@/lib/blog";
 import { BlogPost } from "@/types";
 
+interface CommunityStory {
+  id: string;
+  title: string;
+  author: string;
+  country: string;
+  category: string;
+  body: string;
+  coverUrl: string | null;
+  createdAt: string;
+}
+
 const CATEGORIES = ["All", "Volunteer Stories", "Travel Tips", "Cultural Guide", "Impact Updates"] as const;
 
 export default function BlogListingPage() {
   const posts = getAllPosts();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [community, setCommunity] = useState<CommunityStory[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/community/posts", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : { posts: [] }))
+      .then((j: { posts: CommunityStory[] }) => {
+        if (!cancelled) setCommunity(j.posts ?? []);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     // IntersectionObserver for fade-in reveals
@@ -54,6 +79,9 @@ export default function BlogListingPage() {
       <div className="page-header">
         <h1>Volunteer Blog & Stories</h1>
         <p>Stay informed with travel tips, project updates, and inspiring stories directly from our team and volunteers in Sri Lanka.</p>
+        <div style={{ marginTop: 28, display: "flex", justifyContent: "center" }}>
+          <Link href="/blog/write" className="btn-primary">Write Your Story</Link>
+        </div>
       </div>
 
       <main className="blog-container">
@@ -185,6 +213,50 @@ export default function BlogListingPage() {
             </div>
           )}
         </div>
+
+        {/* Stories written by volunteers (approved submissions) */}
+        <section className="community-stories" aria-labelledby="community-title">
+          <div className="community-head">
+            <h2 id="community-title" className="section-title">Community Stories</h2>
+            <p className="section-subtitle">Written by volunteers who have lived, worked and explored with us in Sri Lanka.</p>
+          </div>
+          {community.length > 0 ? (
+            <div className="blog-grid">
+              {community.map((s) => (
+                <article key={s.id} className="blog-card">
+                  {s.coverUrl && (
+                    <div className="blog-card-image">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={s.coverUrl} alt={s.title} loading="lazy" />
+                    </div>
+                  )}
+                  <div className="blog-card-content">
+                    <span className="blog-badge">{s.category}</span>
+                    <h3>
+                      <Link href={`/stories/${s.id}`}>{s.title}</Link>
+                    </h3>
+                    <p className="blog-excerpt" style={{ fontSize: "14.5px", marginBottom: "20px" }}>
+                      {s.body.replace(/\s+/g, " ").slice(0, 140)}…
+                    </p>
+                    <div className="blog-card-footer">
+                      <div className="author-info">
+                        <h5 style={{ fontSize: "12.5px" }}>{s.author}</h5>
+                        <span style={{ fontSize: "11px" }}>{s.country}</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="community-empty">
+              <p>No community stories yet — be the first to share yours!</p>
+            </div>
+          )}
+          <div className="view-all-container">
+            <Link href="/blog/write" className="btn-outline">Share Your Story</Link>
+          </div>
+        </section>
       </main>
 
       <Footer />

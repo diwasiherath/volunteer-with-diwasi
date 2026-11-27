@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { VolunteerReview } from "@/types";
+import Icon, { Stars } from "@/components/Icon";
 import {
   getAllLocalReviews,
   updateReviewApproval,
@@ -156,8 +157,8 @@ export default function AdminReviewsPage() {
 
         .wf-node.active {
           border-color: var(--accent);
-          background: rgba(255, 191, 0, 0.08);
-          box-shadow: 0 0 15px rgba(255, 191, 0, 0.15);
+          background: rgba(182, 243, 106, 0.08);
+          box-shadow: 0 0 15px rgba(182, 243, 106, 0.15);
         }
 
         .wf-node h4 {
@@ -316,17 +317,17 @@ export default function AdminReviewsPage() {
             <h4>1. Volunteer</h4>
             <p>Fills Google Form review details</p>
           </div>
-          <div className="wf-arrow">➔</div>
+          <div className="wf-arrow"><Icon name="arrowRight" size={20} /></div>
           <div className="wf-node">
             <h4>2. Google Sheets</h4>
             <p>Receives response row instantly</p>
           </div>
-          <div className="wf-arrow">➔</div>
+          <div className="wf-arrow"><Icon name="arrowRight" size={20} /></div>
           <div className="wf-node active">
             <h4>3. Admin Approves</h4>
             <p>Sets 'Approved' column value to 'Yes'</p>
           </div>
-          <div className="wf-arrow">➔</div>
+          <div className="wf-arrow"><Icon name="arrowRight" size={20} /></div>
           <div className="wf-node">
             <h4>4. Reviews Page</h4>
             <p>Displays approved reviews live</p>
@@ -355,7 +356,7 @@ export default function AdminReviewsPage() {
                     </p>
                     <div style={{ display: "flex", gap: "10px", marginBottom: "20px" }}>
                       <button className="btn-outline btn-sm" onClick={() => testConnection(activeUrl, true)}>
-                        🔄 Refresh Sheet Data
+                        <Icon name="refresh" size={16} className="icon-inline" /> Refresh Sheet Data
                       </button>
                       <button className="btn-outline btn-sm" style={{ borderColor: "var(--error)", color: "var(--error)" }} onClick={() => {
                         setCustomSheetUrl(null);
@@ -363,7 +364,7 @@ export default function AdminReviewsPage() {
                         setVerifyStatus(null);
                         setReviews(getAllLocalReviews());
                       }}>
-                        🔌 Disconnect Sheet
+                        <Icon name="unplug" size={16} className="icon-inline" /> Disconnect Sheet
                       </button>
                     </div>
                   </div>
@@ -412,7 +413,7 @@ export default function AdminReviewsPage() {
                             <div style={{ fontSize: "0.75rem", color: "var(--gray-600)" }}>{rev.country}</div>
                           </td>
                           <td style={{ color: "var(--accent)" }}>
-                            {"★".repeat(rev.rating)}
+                            <Stars rating={rev.rating} size={14} />
                           </td>
                           <td style={{ fontSize: "0.8rem", maxWidth: "150px" }}>
                             {TRACK_NAMES[rev.trackId] || rev.trackId}
@@ -456,7 +457,7 @@ export default function AdminReviewsPage() {
               {!activeUrl && (
                 <div style={{ marginTop: "20px", display: "flex", justifyContent: "space-between" }}>
                   <button className="btn-outline btn-sm" onClick={handleReset}>
-                    ⚠️ Reset Database to Defaults
+                    <Icon name="alert" size={16} className="icon-inline" /> Reset Database to Defaults
                   </button>
                   <a href="/reviews" className="btn-primary btn-sm" style={{ textDecoration: "none", display: "inline-flex", alignItems: "center" }}>
                     Go to Reviews Page →

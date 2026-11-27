@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { REVIEW_TRACK_OPTIONS, submitReview } from "@/lib/reviews";
+import Icon from "@/components/Icon";
+import PhotoPicker from "@/components/PhotoPicker";
 
 interface ReviewFormProps {
   onDone?: () => void;
@@ -16,6 +18,7 @@ export default function ReviewForm({ onDone }: ReviewFormProps) {
   const [rating, setRating] = useState(0);
   const [hoverRating, setHoverRating] = useState(0);
   const [story, setStory] = useState("");
+  const [photos, setPhotos] = useState<File[]>([]);
   const [website, setWebsite] = useState(""); // honeypot: real visitors never fill this
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
@@ -41,18 +44,33 @@ export default function ReviewForm({ onDone }: ReviewFormProps) {
 
     setStatus("sending");
     try {
-      await submitReview({ name, country, trackLabel, rating, story });
+      // Reviews (with optional photos) go to the site's own storage for approval
+      const fd = new FormData();
+      fd.set("name", name);
+      fd.set("country", country);
+      fd.set("track", trackLabel);
+      fd.set("rating", String(rating));
+      fd.set("story", story);
+      photos.forEach((f) => fd.append("photos", f));
+      const res = await fetch("/api/community/reviews", { method: "POST", body: fd });
+      if (res.status === 503 && photos.length === 0) {
+        // Photo storage not connected yet: fall back to the Google Form (text only)
+        await submitReview({ name, country, trackLabel, rating, story });
+      } else if (!res.ok) {
+        const json = await res.json().catch(() => ({}));
+        throw new Error(json.error && json.error !== "not-configured" ? json.error : "Photo uploads are not available yet. Remove the photos and try again.");
+      }
       setStatus("sent");
-    } catch {
+    } catch (err) {
       setStatus("error");
-      setError("Could not send your review. Please check your connection and try again.");
+      setError(err instanceof Error && err.message ? err.message : "Could not send your review. Please check your connection and try again.");
     }
   };
 
   if (status === "sent") {
     return (
       <div className="rf-success" role="status">
-        <div className="rf-success-icon">✓</div>
+        <div className="rf-success-icon"><Icon name="check" size={28} strokeWidth={2.5} /></div>
         <h3>Thank you, {name.trim().split(" ")[0] || "friend"}!</h3>
         <p>Your review has been received. It will appear on the site once it has been checked by our team.</p>
         {onDone && (
@@ -126,7 +144,7 @@ export default function ReviewForm({ onDone }: ReviewFormProps) {
                 onClick={() => setRating(n)}
                 onMouseEnter={() => setHoverRating(n)}
               >
-                ★
+                <Icon name="star" size={30} filled strokeWidth={1.5} />
               </button>
             ))}
             <span className="rf-rating-text">{RATING_LABELS[shownRating]}</span>
@@ -148,6 +166,8 @@ export default function ReviewForm({ onDone }: ReviewFormProps) {
           />
           <span className="hint" style={{ marginTop: "6px", marginBottom: 0 }}>{story.length}/1500</span>
         </div>
+
+        <PhotoPicker id="rf-photos" label="Add photos (optional)" max={3} files={photos} onChange={setPhotos} />
 
         {/* Honeypot — hidden from people, visible to naive bots */}
         <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>

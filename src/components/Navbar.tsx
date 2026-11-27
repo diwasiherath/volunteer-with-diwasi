@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Icon from "@/components/Icon";
 
 interface NavbarProps {
   currentPage:
@@ -270,7 +271,7 @@ export default function Navbar({ currentPage }: NavbarProps) {
               backdrop-filter: blur(20px);
               -webkit-backdrop-filter: blur(20px);
               box-shadow: 0 10px 30px rgba(0, 80, 80, 0.06);
-              border-bottom-color: rgba(0, 128, 128, 0.15);
+              border-bottom-color: rgba(14, 59, 46, 0.15);
             }
           }
 
@@ -385,7 +386,7 @@ export default function Navbar({ currentPage }: NavbarProps) {
 
           .site-header .nav-link.active {
             color: var(--primary);
-            text-shadow: 0 0 1px rgba(0, 128, 128, 0.1);
+            text-shadow: 0 0 1px rgba(14, 59, 46, 0.1);
           }
 
           /* Dropdown group trigger (Desktop only). Scoped behind a
@@ -454,7 +455,7 @@ export default function Navbar({ currentPage }: NavbarProps) {
             background: var(--white);
             border-radius: 14px;
             box-shadow: 0 16px 40px rgba(0, 40, 40, 0.14);
-            border: 1px solid rgba(0, 128, 128, 0.08);
+            border: 1px solid rgba(14, 59, 46, 0.08);
             padding: 8px;
             margin: 0;
             list-style: none;
@@ -492,7 +493,7 @@ export default function Navbar({ currentPage }: NavbarProps) {
 
           .site-header .nav-dropdown-menu .nav-link:hover,
           .site-header .nav-dropdown-menu .nav-link.active {
-            background: rgba(0, 128, 128, 0.07);
+            background: rgba(14, 59, 46, 0.07);
             color: var(--primary);
           }
           } /* end @media (min-width: 961px) — desktop dropdown flyout */
@@ -503,7 +504,7 @@ export default function Navbar({ currentPage }: NavbarProps) {
             color: var(--white) !important;
             padding: 9px 24px !important;
             border-radius: 30px;
-            box-shadow: 0 4px 15px rgba(0, 128, 128, 0.2);
+            box-shadow: 0 4px 15px rgba(14, 59, 46, 0.2);
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
             font-weight: 700;
             display: inline-block;
@@ -515,7 +516,7 @@ export default function Navbar({ currentPage }: NavbarProps) {
 
           .site-header .nav-link-apply:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0, 128, 128, 0.3);
+            box-shadow: 0 6px 20px rgba(14, 59, 46, 0.3);
             background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
             color: var(--white) !important;
           }
@@ -530,8 +531,8 @@ export default function Navbar({ currentPage }: NavbarProps) {
             width: 44px;
             height: 44px;
             border-radius: 50%;
-            background: rgba(0, 128, 128, 0.05);
-            border: 1px solid rgba(0, 128, 128, 0.1);
+            background: rgba(14, 59, 46, 0.05);
+            border: 1px solid rgba(14, 59, 46, 0.1);
             cursor: pointer;
             align-items: center;
             justify-content: center;
@@ -542,8 +543,8 @@ export default function Navbar({ currentPage }: NavbarProps) {
           }
 
           .site-header .nav-toggle:hover {
-            background: rgba(0, 128, 128, 0.1);
-            border-color: rgba(0, 128, 128, 0.2);
+            background: rgba(14, 59, 46, 0.1);
+            border-color: rgba(14, 59, 46, 0.2);
             transform: scale(1.05);
           }
 
@@ -677,7 +678,7 @@ export default function Navbar({ currentPage }: NavbarProps) {
             .site-header .nav-toggle.open {
               background: var(--primary) !important;
               border-color: var(--primary) !important;
-              box-shadow: 0 4px 10px rgba(0, 128, 128, 0.2);
+              box-shadow: 0 4px 10px rgba(14, 59, 46, 0.2);
             }
 
             /* Drawer Brand Header inside Menu */
@@ -685,7 +686,7 @@ export default function Navbar({ currentPage }: NavbarProps) {
               display: flex;
               flex-direction: column;
               padding: 0 16px 20px 16px;
-              border-bottom: 1px solid rgba(0, 128, 128, 0.08);
+              border-bottom: 1px solid rgba(14, 59, 46, 0.08);
               margin-bottom: 15px;
             }
 
@@ -722,7 +723,7 @@ export default function Navbar({ currentPage }: NavbarProps) {
               backdrop-filter: none !important;
               -webkit-backdrop-filter: none !important;
               box-shadow: -10px 0 35px rgba(0, 40, 40, 0.1);
-              border-left: 1px solid rgba(0, 128, 128, 0.12);
+              border-left: 1px solid rgba(14, 59, 46, 0.12);
               flex-direction: column;
               justify-content: space-between;
               align-items: stretch;
@@ -785,7 +786,7 @@ export default function Navbar({ currentPage }: NavbarProps) {
             }
 
             .site-header .nav-menu .nav-link:hover {
-              background: rgba(0, 128, 128, 0.04);
+              background: rgba(14, 59, 46, 0.04);
               transform: translateX(5px);
               color: var(--primary);
             }
@@ -802,7 +803,7 @@ export default function Navbar({ currentPage }: NavbarProps) {
 
             /* Mobile Active Link State */
             .site-header .nav-menu .nav-link.active {
-              background: rgba(0, 128, 128, 0.08);
+              background: rgba(14, 59, 46, 0.08);
               color: var(--primary);
               border-left: 4px solid var(--primary);
               border-radius: 0 10px 10px 0;
@@ -850,7 +851,7 @@ export default function Navbar({ currentPage }: NavbarProps) {
 
             .site-header .nav-group-toggle:hover,
             .site-header .nav-group-toggle.active {
-              background: rgba(0, 128, 128, 0.06);
+              background: rgba(14, 59, 46, 0.06);
               color: var(--primary);
             }
 
@@ -904,7 +905,7 @@ export default function Navbar({ currentPage }: NavbarProps) {
               margin-top: 10px;
               width: 100%;
               padding: 12px 20px !important;
-              box-shadow: 0 4px 12px rgba(0, 128, 128, 0.15);
+              box-shadow: 0 4px 12px rgba(14, 59, 46, 0.15);
               font-size: 15px;
               border-radius: 10px;
             }
@@ -924,15 +925,15 @@ export default function Navbar({ currentPage }: NavbarProps) {
               display: flex;
               margin-top: auto;
               padding-top: 20px;
-              border-top: 1px solid rgba(0, 128, 128, 0.1);
+              border-top: 1px solid rgba(14, 59, 46, 0.1);
               flex-direction: column;
               gap: 12px;
               width: 100%;
             }
 
             .site-header .drawer-card {
-              background: linear-gradient(135deg, rgba(0, 128, 128, 0.05) 0%, rgba(255, 191, 0, 0.03) 100%);
-              border: 1px solid rgba(0, 128, 128, 0.08);
+              background: linear-gradient(135deg, rgba(14, 59, 46, 0.05) 0%, rgba(182, 243, 106, 0.03) 100%);
+              border: 1px solid rgba(14, 59, 46, 0.08);
               padding: 12px;
               border-radius: 10px;
             }
@@ -977,7 +978,7 @@ export default function Navbar({ currentPage }: NavbarProps) {
               width: 36px;
               height: 36px;
               border-radius: 50%;
-              background: rgba(0, 128, 128, 0.05);
+              background: rgba(14, 59, 46, 0.05);
               display: flex;
               align-items: center;
               justify-content: center;
@@ -1147,7 +1148,7 @@ export default function Navbar({ currentPage }: NavbarProps) {
                   </a>
                 </div>
                 <div className="drawer-location">
-                  <span>🇱🇰</span> Sri Lanka Volunteer Program
+                  <Icon name="pin" size={16} /> Sri Lanka Volunteer Program
                 </div>
               </div>
             </ul>

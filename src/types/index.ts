@@ -30,6 +30,7 @@ export interface VolunteerReview {
   date: string;
   approved: boolean;
   country: string;
+  photoUrls?: string[];
 }
 
 export interface BlogPost {

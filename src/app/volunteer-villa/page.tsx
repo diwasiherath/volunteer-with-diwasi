@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Icon from "@/components/Icon";
 
 export default function VolunteerVillaPage() {
   return (
@@ -32,27 +33,27 @@ export default function VolunteerVillaPage() {
         <p className="section-subtitle">A community-style stay built for volunteers, by volunteers.</p>
         <div className="values-grid" style={{ marginBottom: "40px" }}>
           <div className="value-card">
-            <span className="value-icon">🏡</span>
+            <span className="value-icon"><Icon name="house" size={30} /></span>
             <h3>Local family environment</h3>
           </div>
           <div className="value-card">
-            <span className="value-icon">🍛</span>
+            <span className="value-icon"><Icon name="utensils" size={30} /></span>
             <h3>Authentic Sri Lankan meals</h3>
           </div>
           <div className="value-card">
-            <span className="value-icon">🌿</span>
+            <span className="value-icon"><Icon name="leaf" size={30} /></span>
             <h3>Peaceful surroundings</h3>
           </div>
           <div className="value-card">
-            <span className="value-icon">🤝</span>
+            <span className="value-icon"><Icon name="users" size={30} /></span>
             <h3>International volunteer community</h3>
           </div>
           <div className="value-card">
-            <span className="value-icon">🇱🇰</span>
+            <span className="value-icon"><Icon name="landmark" size={30} /></span>
             <h3>Cultural experiences</h3>
           </div>
           <div className="value-card">
-            <span className="value-icon">❤️</span>
+            <span className="value-icon"><Icon name="heart" size={30} /></span>
             <h3>A welcoming home away from home</h3>
           </div>
         </div>

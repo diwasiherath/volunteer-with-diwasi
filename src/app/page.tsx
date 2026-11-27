@@ -9,6 +9,7 @@ import MapSection from "@/components/MapSection";
 import TrackCard from "@/components/TrackCard";
 import Footer from "@/components/Footer";
 import ReviewSection from "@/components/ReviewSection";
+import Icon from "@/components/Icon";
 
 export default function Home() {
   // IntersectionObserver for scroll reveal animations (Firefox / general fallback)
@@ -89,17 +90,17 @@ export default function Home() {
 
         <div className="features-grid">
           <div className="feature-card reveal">
-            <span style={{ fontSize: "36px", display: "block", marginBottom: "10px" }}>🏡</span>
+            <span className="icon-tile" aria-hidden="true"><Icon name="house" size={28} /></span>
             <h3>Live Like a Local</h3>
             <p>Stay in a peaceful home environment and experience genuine Sri Lankan hospitality.</p>
           </div>
           <div className="feature-card reveal">
-            <span style={{ fontSize: "36px", display: "block", marginBottom: "10px" }}>🤝</span>
+            <span className="icon-tile" aria-hidden="true"><Icon name="handshake" size={28} /></span>
             <h3>Make a Difference</h3>
             <p>Take part in community-based volunteer activities where your time and effort can have a meaningful impact.</p>
           </div>
           <div className="feature-card reveal">
-            <span style={{ fontSize: "36px", display: "block", marginBottom: "10px" }}>🌴</span>
+            <span className="icon-tile" aria-hidden="true"><Icon name="palm" size={28} /></span>
             <h3>Discover Sri Lanka</h3>
             <p>Experience local culture, food, traditions, nature and everyday life beyond the typical tourist route.</p>
           </div>
@@ -204,25 +205,25 @@ export default function Home() {
           <div className="gallery-card reveal">
             <Image src="/images/sri-lankan-school-children-smiling.jpg" alt="Sri Lankan school children smiling" loading="lazy" width={800} height={600} />
             <div className="gallery-overlay">
-              <span className="gallery-overlay-icon">📸</span>
+              <span className="gallery-overlay-icon"><Icon name="camera" size={22} /></span>
             </div>
           </div>
           <div className="gallery-card reveal">
             <Image src="/images/volunteers-classroom-activities-sri-lanka.jpg" alt="Volunteers conducting interactive classroom activities" loading="lazy" width={800} height={600} />
             <div className="gallery-overlay">
-              <span className="gallery-overlay-icon">📸</span>
+              <span className="gallery-overlay-icon"><Icon name="camera" size={22} /></span>
             </div>
           </div>
           <div className="gallery-card reveal">
             <Image src="/images/diwasi-community-project-launch.jpg" alt="DIWASI community project team photo" loading="lazy" width={800} height={600} />
             <div className="gallery-overlay">
-              <span className="gallery-overlay-icon">📸</span>
+              <span className="gallery-overlay-icon"><Icon name="camera" size={22} /></span>
             </div>
           </div>
           <div className="gallery-card reveal">
             <Image src="/images/rural-english-teaching-sri-lanka.jpg" alt="Rural community English teaching lesson" loading="lazy" width={800} height={600} />
             <div className="gallery-overlay">
-              <span className="gallery-overlay-icon">📸</span>
+              <span className="gallery-overlay-icon"><Icon name="camera" size={22} /></span>
             </div>
           </div>
         </div>
@@ -238,34 +239,47 @@ export default function Home() {
       <ReviewSection limit={3} />
 
       {/* Are You Looking for More Than a Holiday? */}
-      <section className="section-container reveal" style={{ textAlign: "center", maxWidth: "700px" }}>
-        <h2 className="section-title reveal">Are You Looking for More Than a Holiday?</h2>
-        <div style={{ fontSize: "17px", lineHeight: "1.9", color: "var(--gray-700)" }}>
-          <p>Maybe you&apos;re travelling alone.</p>
-          <p>Maybe you want to meet new people.</p>
-          <p>Maybe you want to experience another culture.</p>
-          <p>Maybe you simply want to do something meaningful with your time.</p>
-          <p>Or maybe you&apos;re looking for a fresh start and a different perspective.</p>
+      <section className="section-container holiday">
+        <div className="holiday-intro">
+          <h2 className="section-title reveal">Are You Looking for More Than a Holiday?</h2>
+          <ul className="holiday-list">
+            <li><span className="holiday-icon" aria-hidden="true"><Icon name="pin" size={20} /></span><p>Maybe you&apos;re travelling alone.</p></li>
+            <li><span className="holiday-icon" aria-hidden="true"><Icon name="users" size={20} /></span><p>Maybe you want to meet new people.</p></li>
+            <li><span className="holiday-icon" aria-hidden="true"><Icon name="globe" size={20} /></span><p>Maybe you want to experience another culture.</p></li>
+            <li><span className="holiday-icon" aria-hidden="true"><Icon name="heart" size={20} /></span><p>Maybe you simply want to do something meaningful with your time.</p></li>
+            <li><span className="holiday-icon" aria-hidden="true"><Icon name="sunset" size={20} /></span><p>Or maybe you&apos;re looking for a fresh start and a different perspective.</p></li>
+          </ul>
         </div>
-        <p style={{ fontWeight: 700, fontSize: "20px", color: "var(--primary)", margin: "30px 0" }}>
-          Sri Lanka is waiting.
-        </p>
-        <p style={{ fontSize: "18px", fontWeight: 600, lineHeight: "1.8", color: "var(--dark)" }}>
-          Come volunteer.<br />
-          Come live with a local family.<br />
-          Come experience something real.
-        </p>
-        <p style={{ margin: "20px 0 30px 0", fontSize: "16px", color: "var(--gray-600)" }}>
-          Your journey could start here.
-        </p>
-        <Link href="/apply" className="btn-cta">
-          Start Your Journey
-        </Link>
+        <div className="holiday-panel reveal">
+          <p className="holiday-kicker">
+            Sri Lanka is waiting.
+          </p>
+          <p className="holiday-come">
+            Come volunteer.<br />
+            Come live with a local family.<br />
+            Come experience something real.
+          </p>
+          <p className="holiday-note">
+            Your journey could start here.
+          </p>
+          <Link href="/apply" className="btn-cta">
+            Start Your Journey
+          </Link>
+        </div>
       </section>
 
       {/* Find Purpose CTA Section */}
       <section className="section-container find-purpose-section">
-        <div className="find-purpose-banner reveal">
+        <div className="find-purpose-banner fp-slideshow reveal">
+          {/* Decorative background slideshow (crossfades via CSS, lazy-loaded) */}
+          <div className="fp-slides" aria-hidden="true">
+            {/* eslint-disable @next/next/no-img-element */}
+            <img src="/images/sri-lankan-school-children-smiling.jpg" alt="" loading="lazy" decoding="async" />
+            <img src="/images/ella-nine-arch-bridge-sri-lanka.jpeg" alt="" loading="lazy" decoding="async" />
+            <img src="/images/volunteers-classroom-activities-sri-lanka.jpg" alt="" loading="lazy" decoding="async" />
+            <img src="/images/mirissa-beach-sri-lanka.jpeg" alt="" loading="lazy" decoding="async" />
+            {/* eslint-enable @next/next/no-img-element */}
+          </div>
           <div className="find-purpose-content">
             <h2 className="find-purpose-text">
               Feeling lost? Find purpose, peace, and a fresh perspective through volunteering in the beauty of Sri Lanka.

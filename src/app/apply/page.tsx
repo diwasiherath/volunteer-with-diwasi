@@ -5,6 +5,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ApplicationForm from "@/components/ApplicationForm";
+import Icon from "@/components/Icon";
 
 // Configure your Google Form URL here. 
 // If it contains the placeholder 'example_apply_form_id', the page will display the native Application Wizard instead.
@@ -477,7 +478,7 @@ export default function ApplicationWizard() {
                         placeholder="e.g. Emily Watson"
                         autoComplete="name"
                       />
-                      <span className="error-msg">⚠️ Please enter your full name.</span>
+                      <span className="error-msg"><Icon name="alert" size={14} className="icon-inline" /> Please enter your full name.</span>
                     </div>
 
                     <div className="form-group">
@@ -493,7 +494,7 @@ export default function ApplicationWizard() {
                         placeholder="emily@example.com"
                         autoComplete="email"
                       />
-                      <span className="error-msg">⚠️ Please enter a valid email address.</span>
+                      <span className="error-msg"><Icon name="alert" size={14} className="icon-inline" /> Please enter a valid email address.</span>
                     </div>
 
                     <div className="form-group">
@@ -509,7 +510,7 @@ export default function ApplicationWizard() {
                         placeholder="e.g. +1 (555) 019-2834"
                         autoComplete="tel"
                       />
-                      <span className="error-msg">⚠️ Please enter a valid phone number.</span>
+                      <span className="error-msg"><Icon name="alert" size={14} className="icon-inline" /> Please enter a valid phone number.</span>
                     </div>
 
                     <div className="form-group">
@@ -523,7 +524,7 @@ export default function ApplicationWizard() {
                         onChange={handleInputChange}
                         max="2008-06-19" // Must be 18 or older
                       />
-                      <span className="error-msg">⚠️ Date of birth is required. Minimum volunteer age is 18.</span>
+                      <span className="error-msg"><Icon name="alert" size={14} className="icon-inline" /> Date of birth is required. Minimum volunteer age is 18.</span>
                     </div>
 
                     <div className="form-group">
@@ -541,7 +542,7 @@ export default function ApplicationWizard() {
                         <option value="nonbinary">Non-Binary</option>
                         <option value="prefer-not-say">Prefer not to say</option>
                       </select>
-                      <span className="error-msg">⚠️ Please select your gender identity.</span>
+                      <span className="error-msg"><Icon name="alert" size={14} className="icon-inline" /> Please select your gender identity.</span>
                     </div>
 
                     <div className="form-group">
@@ -555,7 +556,7 @@ export default function ApplicationWizard() {
                         onChange={handleInputChange}
                         placeholder="e.g. United Kingdom"
                       />
-                      <span className="error-msg">⚠️ Please specify your nationality.</span>
+                      <span className="error-msg"><Icon name="alert" size={14} className="icon-inline" /> Please specify your nationality.</span>
                     </div>
 
                     <div className="form-group">
@@ -570,7 +571,7 @@ export default function ApplicationWizard() {
                         onChange={handleInputChange}
                         placeholder="e.g. N12345678"
                       />
-                      <span className="error-msg">⚠️ Passport or national ID number is required.</span>
+                      <span className="error-msg"><Icon name="alert" size={14} className="icon-inline" /> Passport or national ID number is required.</span>
                     </div>
                   </div>
                 </div>
@@ -640,7 +641,7 @@ export default function ApplicationWizard() {
                         onChange={handleInputChange}
                         min="2026-06-22" // Start date must be in the future (Monday onwards)
                       />
-                      <span className="error-msg">⚠️ Please select a valid target start date.</span>
+                      <span className="error-msg"><Icon name="alert" size={14} className="icon-inline" /> Please select a valid target start date.</span>
                     </div>
 
                     <div className="form-group">
@@ -687,7 +688,7 @@ export default function ApplicationWizard() {
                         <ul style={{ listStyle: "none", fontSize: "12px", color: "var(--gray-600)", margin: "16px 0 0 0", padding: 0 }}>
                           {pkg.features.map((f, i) => (
                             <li key={i} style={{ marginBottom: "6px", display: "flex", gap: "6px" }}>
-                              <span style={{ color: "var(--primary)" }}>✓</span> {f}
+                              <Icon name="check" size={16} className="icon-inline" /> {f}
                             </li>
                           ))}
                         </ul>
@@ -754,12 +755,12 @@ export default function ApplicationWizard() {
                         onChange={handleInputChange}
                         placeholder="Explain why you want to travel to Sri Lanka and participate in sustainable community development..."
                       />
-                      <span className="error-msg">⚠️ Please share your motivation (minimum 30 characters).</span>
+                      <span className="error-msg"><Icon name="alert" size={14} className="icon-inline" /> Please share your motivation (minimum 30 characters).</span>
                     </div>
 
                     {requiresMedicalVerification && (
                       <div className="form-group full-width notice-box">
-                        <h5>⚕️ Medical Track Verification Required</h5>
+                        <h5><Icon name="stethoscope" size={18} className="icon-inline" /> Medical Track Verification Required</h5>
                         <p style={{ marginBottom: "12px", fontSize: "13px" }}>
                           As part of the **Ayurvedic Wellness & Medicine** project, you will collaborate with practitioners. As per DIWASI's policy, you must have completed at least 3 years of study in medical, pharmacy, nursing, or physical therapy tracks.
                         </p>
@@ -818,7 +819,7 @@ export default function ApplicationWizard() {
         /* Gorgeous Success Confirmation Screen */
         <main className="wizard-card success-card">
           <div className="success-icon" aria-hidden="true">
-            ✓
+            <Icon name="check" size={40} strokeWidth={2.5} />
           </div>
           <h2 className="step-title">Application Submitted!</h2>
           <p className="step-desc" style={{ maxWidth: "600px", margin: "0 auto 30px auto" }}>
@@ -864,7 +865,7 @@ export default function ApplicationWizard() {
 
           <div style={{ display: "flex", gap: "20px", justifyContent: "center" }}>
             <button type="button" className="btn-secondary" onClick={() => window.print()}>
-              🖨️ Print Receipt
+              <Icon name="printer" size={16} className="icon-inline" /> Print Receipt
             </button>
             <a href="/" className="btn-primary" style={{ textDecoration: "none" }}>
               Return to Homepage

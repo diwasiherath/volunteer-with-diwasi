@@ -346,8 +346,37 @@ export function sortReviewsNewestFirst(reviews: VolunteerReview[]): VolunteerRev
   return [...reviews].reverse().sort((a, b) => b.date.localeCompare(a.date));
 }
 
-// Main function to fetch approved reviews
+// Approved reviews submitted on the site (with photos), stored in Vercel Blob
+async function fetchCommunityReviews(): Promise<VolunteerReview[]> {
+  try {
+    const res = await fetch("/api/community/reviews", { cache: "no-store" });
+    if (!res.ok) return [];
+    const json = (await res.json()) as {
+      reviews: { id: string; name: string; country: string; trackLabel: string; rating: number; story: string; photoUrls: string[]; createdAt: string }[];
+    };
+    return json.reviews.map((r) => ({
+      id: `cr-${r.id}`,
+      name: r.name,
+      country: r.country,
+      rating: r.rating,
+      trackId: REVIEW_TRACK_OPTIONS.find((o) => o.label === r.trackLabel)?.trackId ?? "school-dev",
+      reviewText: r.story,
+      date: r.createdAt.slice(0, 10),
+      approved: true,
+      photoUrls: r.photoUrls,
+    }));
+  } catch {
+    return [];
+  }
+}
+
+// Main function to fetch approved reviews (Google Sheet + on-site photo reviews)
 export async function fetchApprovedReviews(): Promise<VolunteerReview[]> {
+  const [sheet, community] = await Promise.all([fetchSheetReviews(), fetchCommunityReviews()]);
+  return [...community, ...sheet];
+}
+
+async function fetchSheetReviews(): Promise<VolunteerReview[]> {
   const sheetUrl = getCustomSheetUrl();
   
   if (sheetUrl) {

@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Icon from "@/components/Icon";
 
 export default function AboutPage() {
   // IntersectionObserver for scroll reveal animations
@@ -76,22 +77,22 @@ export default function AboutPage() {
         <p className="section-subtitle reveal">The core values that guide every project and partnership we build</p>
         <div className="values-grid">
           <div className="value-card reveal">
-            <span className="value-icon">🤝</span>
+            <span className="value-icon"><Icon name="handshake" size={30} /></span>
             <h3>Community First</h3>
             <p>Every initiative is shaped around the real needs of the people we work alongside.</p>
           </div>
           <div className="value-card reveal">
-            <span className="value-icon">🌱</span>
+            <span className="value-icon"><Icon name="sprout" size={30} /></span>
             <h3>Sustainability</h3>
             <p>We build for long-term impact, not short-term photo opportunities.</p>
           </div>
           <div className="value-card reveal">
-            <span className="value-icon">🎓</span>
+            <span className="value-icon"><Icon name="graduation" size={30} /></span>
             <h3>Education</h3>
             <p>Knowledge exchange and skill-building sit at the heart of our programs.</p>
           </div>
           <div className="value-card reveal">
-            <span className="value-icon">🌍</span>
+            <span className="value-icon"><Icon name="globe" size={30} /></span>
             <h3>Cultural Respect</h3>
             <p>We honor local traditions, customs, and heritage in everything we do.</p>
           </div>
@@ -107,7 +108,7 @@ export default function AboutPage() {
               I created this little home with love, hoping to give travellers more than just a place to stay. I want you to experience Sri Lanka through our culture, our people, our food and our everyday life.
             </blockquote>
             <p style={{ fontSize: "17px" }}>
-              For me, every volunteer is more than a guest — you become a part of our family. 🇱🇰❤️
+              For me, every volunteer is more than a guest — you become a part of our family. <Icon name="heart" size={16} className="icon-inline icon-heart" />
             </p>
             <p style={{ fontSize: "17px" }}>
               I can&apos;t wait to welcome you to Sri Lanka and create beautiful memories together.

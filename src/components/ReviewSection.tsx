@@ -5,6 +5,7 @@ import Link from "next/link";
 import { VolunteerReview } from "@/types";
 import { fetchApprovedReviews, sortReviewsNewestFirst, TRACK_NAMES } from "@/lib/reviews";
 import ReviewForm from "@/components/ReviewForm";
+import Icon, { Stars } from "@/components/Icon";
 
 interface ReviewSectionProps {
   limit?: number;
@@ -44,7 +45,7 @@ export default function ReviewSection({ limit = 3 }: ReviewSectionProps) {
         <div className="rs-summary">
           <span className="rs-summary-score">{average.toFixed(1)}</span>
           <span className="rs-summary-stars" aria-hidden="true">
-            {"★".repeat(Math.round(average)) + "☆".repeat(5 - Math.round(average))}
+            <Stars rating={average} size={20} />
           </span>
           <span className="rs-summary-count">
             from {reviews.length} review{reviews.length === 1 ? "" : "s"}
@@ -59,9 +60,19 @@ export default function ReviewSection({ limit = 3 }: ReviewSectionProps) {
           {shown.map((r) => (
             <article key={r.id} className="rs-card">
               <div className="rs-stars" aria-label={`${r.rating} out of 5 stars`}>
-                {"★".repeat(r.rating) + "☆".repeat(5 - r.rating)}
+                <Stars rating={r.rating} size={17} />
               </div>
               <p className="rs-text">&ldquo;{r.reviewText}&rdquo;</p>
+              {r.photoUrls && r.photoUrls.length > 0 && (
+                <div className="review-photos">
+                  {r.photoUrls.map((u, i) => (
+                    <a key={u} href={u} target="_blank" rel="noopener noreferrer" aria-label={`Open photo ${i + 1} from ${r.name}`}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={u} alt={`Photo ${i + 1} shared by ${r.name}`} loading="lazy" />
+                    </a>
+                  ))}
+                </div>
+              )}
               <div className="rs-author">
                 <div className="rs-avatar">{initials(r.name)}</div>
                 <div>
@@ -77,7 +88,7 @@ export default function ReviewSection({ limit = 3 }: ReviewSectionProps) {
       ) : (
         !showForm && (
           <div className="rs-empty-card">
-            <div className="rs-empty-stars" aria-hidden="true">★★★★★</div>
+            <div className="rs-empty-stars" aria-hidden="true"><Stars rating={5} size={26} /></div>
             <p>No reviews yet. Be the first to share your experience!</p>
             <div className="rs-actions">
               <button type="button" className="btn-primary" onClick={() => setShowForm(true)}>

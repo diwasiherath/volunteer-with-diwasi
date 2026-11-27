@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Icon from "@/components/Icon";
 
 const EMPTY = {
   name: "",
@@ -105,7 +106,7 @@ export default function ApplicationForm() {
   if (status === "sent") {
     return (
       <div className="rf-success" role="status">
-        <div className="rf-success-icon">✓</div>
+        <div className="rf-success-icon"><Icon name="check" size={28} strokeWidth={2.5} /></div>
         <h3>Application sent!</h3>
         <p>
           Thank you, {form.name.trim().split(" ")[0]}. We&apos;ve received your volunteer application and will reply to{" "}

@@ -19,7 +19,7 @@ export default function Hero() {
         >
           DIWASI Volunteer Program
         </span>
-        <h1>Volunteer Work in Sri Lanka — Travel with Purpose, Volunteer with Love.</h1>
+        <h1>Volunteer Work in Sri Lanka — Travel with <span className="hl">Purpose</span>, Volunteer with Love.</h1>
         <p>Be part of life-changing DIWASI community initiatives, embrace rich cultural immersion, and uncover the charm of this tropical paradise.</p>
         <Link href="/projects" className="btn-cta">
           Explore Our Projects

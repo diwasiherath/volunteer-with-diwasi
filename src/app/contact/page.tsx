@@ -182,7 +182,7 @@ export default function ContactPage() {
           box-shadow: 0 25px 50px rgba(0, 0, 0, 0.08);
         }
         .manager-card.card-blue:hover {
-          border-color: rgba(0, 128, 128, 0.5);
+          border-color: rgba(14, 59, 46, 0.5);
         }
         .manager-card.card-green:hover {
           border-color: rgba(16, 185, 129, 0.5);
@@ -287,7 +287,7 @@ export default function ContactPage() {
           background-color: var(--primary);
           color: #ffffff;
           transform: translateY(-2px);
-          box-shadow: 0 4px 12px rgba(0, 128, 128, 0.25);
+          box-shadow: 0 4px 12px rgba(14, 59, 46, 0.25);
         }
 
         .manager-description {
@@ -326,7 +326,7 @@ export default function ContactPage() {
         }
         .dashboard-card:hover {
           transform: translateY(-8px) scale(1.015);
-          box-shadow: 0 25px 50px rgba(0, 128, 128, 0.12), 0 1px 3px rgba(0, 128, 128, 0.04) !important;
+          box-shadow: 0 25px 50px rgba(14, 59, 46, 0.12), 0 1px 3px rgba(14, 59, 46, 0.04) !important;
           border-color: var(--primary) !important;
         }
         .action-btn {
@@ -335,7 +335,7 @@ export default function ContactPage() {
         .action-btn:hover {
           background-color: var(--primary-hover) !important;
           transform: translateY(-2px);
-          box-shadow: 0 6px 18px rgba(0, 128, 128, 0.3) !important;
+          box-shadow: 0 6px 18px rgba(14, 59, 46, 0.3) !important;
         }
         .action-btn svg {
           transition: transform 0.2s ease;
@@ -372,7 +372,7 @@ export default function ContactPage() {
           left: "5%",
           width: "450px",
           height: "450px",
-          background: "radial-gradient(circle, rgba(0, 128, 128, 0.06) 0%, rgba(255, 255, 255, 0) 70%)",
+          background: "radial-gradient(circle, rgba(14, 59, 46, 0.06) 0%, rgba(255, 255, 255, 0) 70%)",
           zIndex: -1,
           pointerEvents: "none"
         }} />
@@ -382,7 +382,7 @@ export default function ContactPage() {
           right: "5%",
           width: "550px",
           height: "550px",
-          background: "radial-gradient(circle, rgba(0, 128, 128, 0.05) 0%, rgba(255, 255, 255, 0) 70%)",
+          background: "radial-gradient(circle, rgba(14, 59, 46, 0.05) 0%, rgba(255, 255, 255, 0) 70%)",
           zIndex: -1,
           pointerEvents: "none"
         }} />

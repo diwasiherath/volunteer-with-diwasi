@@ -54,7 +54,7 @@ export const viewport: Viewport = {
   // Lets fixed/sticky UI reach behind the Dynamic Island and home indicator
   // so we can pad it correctly with safe-area-inset-* instead of leaving a gap.
   viewportFit: "cover",
-  themeColor: "#008080",
+  themeColor: "#0E3B2E",
 };
 
 export const jsonLd = {

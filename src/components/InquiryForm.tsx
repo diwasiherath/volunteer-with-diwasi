@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Icon from "@/components/Icon";
 
 const SUBJECTS = [
   "General question",
@@ -57,7 +58,7 @@ export default function InquiryForm({ defaultSubject = SUBJECTS[0] }: InquiryFor
   if (status === "sent") {
     return (
       <div className="rf-success" role="status">
-        <div className="rf-success-icon">✓</div>
+        <div className="rf-success-icon"><Icon name="check" size={28} strokeWidth={2.5} /></div>
         <h3>Message sent!</h3>
         <p>Thank you, {form.name.trim().split(" ")[0]}. We&apos;ve received your inquiry and will reply to {form.email.trim()} soon.</p>
         <button

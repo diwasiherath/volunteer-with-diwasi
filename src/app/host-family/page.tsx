@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Icon from "@/components/Icon";
 
 export default function HostFamilyPage() {
   return (
@@ -49,22 +50,22 @@ export default function HostFamilyPage() {
         <p className="section-subtitle">What could a typical day look like? Every day is different — that&apos;s part of the experience.</p>
         <div className="features-grid" style={{ marginBottom: "40px" }}>
           <div className="feature-card">
-            <span style={{ fontSize: "32px", display: "block", marginBottom: "10px" }}>☀️</span>
+            <span className="icon-tile" aria-hidden="true"><Icon name="sun" size={28} /></span>
             <h3>Morning</h3>
             <p>Wake up, enjoy breakfast and prepare for the day&apos;s activities.</p>
           </div>
           <div className="feature-card">
-            <span style={{ fontSize: "32px", display: "block", marginBottom: "10px" }}>🤝</span>
+            <span className="icon-tile" aria-hidden="true"><Icon name="handshake" size={28} /></span>
             <h3>Daytime</h3>
             <p>Take part in your volunteer project and spend meaningful time with the local community.</p>
           </div>
           <div className="feature-card">
-            <span style={{ fontSize: "32px", display: "block", marginBottom: "10px" }}>🍛</span>
+            <span className="icon-tile" aria-hidden="true"><Icon name="utensils" size={28} /></span>
             <h3>Afternoon</h3>
             <p>Return to the villa, relax, explore the surrounding area or participate in a cultural activity.</p>
           </div>
           <div className="feature-card">
-            <span style={{ fontSize: "32px", display: "block", marginBottom: "10px" }}>🌅</span>
+            <span className="icon-tile" aria-hidden="true"><Icon name="sunset" size={28} /></span>
             <h3>Evening</h3>
             <p>Enjoy dinner, talk with your hosts and other volunteers, share stories and plan the next day&apos;s adventure.</p>
           </div>

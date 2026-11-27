@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import { VolunteerReview } from "@/types";
 import { fetchApprovedReviews, sortReviewsNewestFirst, TRACK_NAMES } from "@/lib/reviews";
 import ReviewForm from "@/components/ReviewForm";
+import Icon, { Stars } from "@/components/Icon";
 
 
 export default function ReviewsPage() {
@@ -95,8 +96,8 @@ export default function ReviewsPage() {
 
   const getAvatarGradient = (name: string) => {
     const colors = [
-      "linear-gradient(135deg, #008080 0%, #006666 100%)", // Teal
-      "linear-gradient(135deg, #FFBF00 0%, #e6ac00 100%)", // Amber
+      "linear-gradient(135deg, #0E3B2E 0%, #0A2B22 100%)", // Teal
+      "linear-gradient(135deg, #B6F36A 0%, #9FE04F 100%)", // Amber
       "linear-gradient(135deg, #2C3E50 0%, #1A252F 100%)", // Slate
       "linear-gradient(135deg, #188038 0%, #115c28 100%)", // Green
       "linear-gradient(135deg, #3f51b5 0%, #283593 100%)", // Indigo
@@ -313,9 +314,9 @@ export default function ReviewsPage() {
         }
 
         .badge-track {
-          background: rgba(0, 128, 128, 0.08);
+          background: rgba(14, 59, 46, 0.08);
           color: var(--primary);
-          border: 1px solid rgba(0, 128, 128, 0.15);
+          border: 1px solid rgba(14, 59, 46, 0.15);
         }
 
 
@@ -349,7 +350,7 @@ export default function ReviewsPage() {
         }
 
         .write-review-hero {
-          background: linear-gradient(135deg, rgba(0,128,128,0.05) 0%, rgba(255,191,0,0.05) 100%);
+          background: linear-gradient(135deg, rgba(14, 59, 46,0.05) 0%, rgba(182, 243, 106,0.05) 100%);
           border-radius: 12px;
           padding: 30px;
           border: 1px dashed var(--primary);
@@ -396,7 +397,7 @@ export default function ReviewsPage() {
               <span className="stats-number">{stats.average || "0.0"}</span>
               <div>
                 <div className="stats-stars">
-                  {"★".repeat(Math.round(stats.average)) + "☆".repeat(5 - Math.round(stats.average))}
+                  <Stars rating={stats.average} size={18} />
                 </div>
                 <span style={{ fontSize: "0.8rem", color: "var(--gray-600)" }}>
                   Based on {stats.total} reviews
@@ -533,12 +534,22 @@ export default function ReviewsPage() {
 
                   <div className="review-rating-row">
                     <div className="review-stars">
-                      {"★".repeat(rev.rating) + "☆".repeat(5 - rev.rating)}
+                      <Stars rating={rev.rating} size={17} />
                     </div>
                     <span className="review-date">{rev.date}</span>
                   </div>
 
                   <p className="review-text">"{rev.reviewText}"</p>
+              {rev.photoUrls && rev.photoUrls.length > 0 && (
+                <div className="review-photos">
+                  {rev.photoUrls.map((u, i) => (
+                    <a key={u} href={u} target="_blank" rel="noopener noreferrer" aria-label={`Open photo ${i + 1} from ${rev.name}`}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={u} alt={`Photo ${i + 1} shared by ${rev.name}`} loading="lazy" />
+                    </a>
+                  ))}
+                </div>
+              )}
 
                   <div className="review-badges">
                     <span className="review-badge badge-track">
