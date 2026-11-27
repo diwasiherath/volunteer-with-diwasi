@@ -5060,8 +5060,8 @@ body { background-color: var(--light); }
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(ellipse at center, rgba(6, 29, 22, 0.55) 0%, rgba(6, 29, 22, 0.8) 100%),
-    linear-gradient(180deg, rgba(14, 59, 46, 0.35), rgba(6, 29, 22, 0.6));
+    radial-gradient(ellipse at center, rgba(6, 29, 22, 0.5) 0%, rgba(6, 29, 22, 0.68) 100%),
+    linear-gradient(180deg, rgba(14, 59, 46, 0.15), rgba(6, 29, 22, 0.35));
 }
 .find-purpose-banner.fp-slideshow::after { display: none; }
 .fp-slideshow .find-purpose-content { position: relative; z-index: 1; max-width: 760px; text-align: center; }
