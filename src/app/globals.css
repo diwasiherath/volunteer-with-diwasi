@@ -3561,9 +3561,11 @@ p { text-wrap: pretty; }
   margin-right: auto;
   color: rgba(255, 255, 255, 0.92);
 }
+/* Slide only — no opacity fade, so the hero headline counts for
+   Largest Contentful Paint (page-speed score) from the first frame */
 @keyframes hero-rise {
-  from { opacity: 0; transform: translateY(28px); }
-  to { opacity: 1; transform: none; }
+  from { transform: translateY(20px); }
+  to { transform: none; }
 }
 html.motion-ready .hero-content > * { animation: hero-rise 0.9s var(--ease-out) both; }
 html.motion-ready .hero-content > *:nth-child(2) { animation-delay: 0.08s; }
