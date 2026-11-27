@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import InquiryForm from "@/components/InquiryForm";
+import ApplicationForm from "@/components/ApplicationForm";
 
 // Configure your Google Form URL here. 
 // If it contains the placeholder 'example_apply_form_id', the page will display the native Application Wizard instead.
@@ -209,246 +210,87 @@ export default function ApplicationWizard() {
     return (
       <>
         <Navbar currentPage="apply" />
-        
-        {/* Style Tag containing CSS animations & interactive states */}
-        <style dangerouslySetInnerHTML={{__html: `
-          .dashboard-card {
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
-            cursor: pointer;
-          }
-          .dashboard-card:hover {
-            transform: translateY(-8px) scale(1.015);
-            box-shadow: 0 25px 50px rgba(0, 86, 179, 0.12), 0 1px 3px rgba(0, 86, 179, 0.04) !important;
-            border-color: #0056b3 !important;
-          }
-          .dashboard-card.primary-card {
-            border-color: #0056b3 !important;
-          }
-          .dashboard-card.primary-card:hover {
-            box-shadow: 0 25px 50px rgba(0, 86, 179, 0.18), 0 1px 3px rgba(0, 86, 179, 0.06) !important;
-          }
-          .action-btn {
-            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-          }
-          .action-btn:hover {
-            background-color: #004085 !important;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 18px rgba(0, 86, 179, 0.3) !important;
-          }
-          .action-btn:active {
-            transform: translateY(0);
-          }
-          .action-btn svg {
-            transition: transform 0.2s ease;
-          }
-          .action-btn:hover svg {
-            transform: translate(3px, -3px);
-          }
-          .download-btn svg {
-            transition: transform 0.2s ease;
-          }
-          .download-btn:hover svg {
-            transform: translateY(3px);
-          }
-          .badge-gradient {
-            background: linear-gradient(135deg, #10B981, #059669) !important;
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
-          }
-          .badge-pulse {
-            animation: pulse-border 2s infinite;
-          }
-          @keyframes pulse-border {
-            0% {
-              box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
-            }
-            70% {
-              box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
-            }
-            100% {
-              box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
-            }
-          }
-          .glow-text {
-            background: linear-gradient(135deg, var(--dark) 30%, #0056b3 90%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-          }
-          .header-label {
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            color: #0056b3;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-            display: inline-block;
-          }
-        `}} />
 
-        <div style={{ position: "relative", overflow: "hidden" }}>
-          {/* Decorative background blobs */}
-          <div style={{
-            position: "absolute",
-            top: "10%",
-            left: "5%",
-            width: "450px",
-            height: "450px",
-            background: "radial-gradient(circle, rgba(0, 86, 179, 0.06) 0%, rgba(255, 255, 255, 0) 70%)",
-            zIndex: -1,
-            pointerEvents: "none"
-          }} />
-          <div style={{
-            position: "absolute",
-            bottom: "10%",
-            right: "5%",
-            width: "550px",
-            height: "550px",
-            background: "radial-gradient(circle, rgba(0, 128, 128, 0.05) 0%, rgba(255, 255, 255, 0) 70%)",
-            zIndex: -1,
-            pointerEvents: "none"
-          }} />
-
-          {/* Header Block */}
-          <div className="page-header" style={{ textAlign: "center", padding: "80px 20px 40px", position: "relative" }}>
-            <span className="header-label">DIWASI Application Portal</span>
-            <h1 className="glow-text" style={{ fontSize: "2.8rem", fontWeight: "800", marginBottom: "16px", letterSpacing: "-0.5px" }}>
-              Available Applications
-            </h1>
-            <p style={{ maxWidth: "780px", margin: "0 auto", color: "var(--gray-600)", fontSize: "1.15rem", lineHeight: "1.65", fontWeight: "400" }}>
-              Download the necessary application forms and access important resources for your volunteer journey. Our streamlined application process makes it easy to start making a difference in Sri Lanka.
+        <div className="ap-page">
+          {/* Header */}
+          <header className="ap-hero">
+            <span className="ap-eyebrow">DIWASI Application Portal</span>
+            <h1 className="ap-title">Available Applications</h1>
+            <p className="ap-lead">
+              Apply online in a few minutes, then download the Next of Kin form for your emergency contacts.
+              Our team reviews every application personally and replies by email.
             </p>
-          </div>
 
-          {/* Dashboard Grid Container */}
-          <main className="app-container" style={{ maxWidth: "1200px", margin: "0 auto 100px", padding: "0 20px", display: "block" }}>
-            <div style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(360px, 1fr))",
-              gap: "40px",
-              width: "100%"
-            }}>
-              {/* CARD 2: Next Of Kin Contact Details */}
-              <div 
-                className="dashboard-card primary-card reveal is-visible"
-                onClick={() => {
-                  const link = document.createElement("a");
-                  link.href = "/downloads/Volunteer_Next_of_Kin_Form.docx";
-                  link.download = "Volunteer_Next_of_Kin_Form.docx";
-                  link.click();
-                }}
-                style={{
-                  position: "relative",
-                  backgroundColor: "rgba(255, 255, 255, 0.9)",
-                  backdropFilter: "blur(20px)",
-                  WebkitBackdropFilter: "blur(20px)",
-                  border: "3px solid #0056b3",
-                  borderRadius: "20px",
-                  padding: "48px 36px",
-                  boxShadow: "0 15px 35px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.02)",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  minHeight: "390px",
-                }}
-              >
-                {/* Badge */}
-                <div 
-                  className="badge-gradient badge-pulse"
-                  style={{
-                    position: "absolute",
-                    top: "0",
-                    right: "0",
-                    color: "var(--white)",
-                    padding: "8px 20px",
-                    fontSize: "11px",
-                    fontWeight: "800",
-                    borderBottomLeftRadius: "14px",
-                    borderTopRightRadius: "16px",
-                    letterSpacing: "0.8px"
-                  }}
-                >
-                  FREE APPLICATION
-                </div>
+            <ol className="ap-steps" aria-label="How applying works">
+              <li>
+                <span className="ap-step-num">1</span>
+                <span>
+                  <strong>Fill in the application</strong>
+                  <small>About you, your interests and dates</small>
+                </span>
+              </li>
+              <li>
+                <span className="ap-step-num">2</span>
+                <span>
+                  <strong>We reply by email</strong>
+                  <small>With next steps and any questions</small>
+                </span>
+              </li>
+              <li>
+                <span className="ap-step-num">3</span>
+                <span>
+                  <strong>Send your Next of Kin form</strong>
+                  <small>Emergency contact details</small>
+                </span>
+              </li>
+            </ol>
+          </header>
 
-                <div>
-                  {/* Header Info */}
-                  <div style={{ display: "flex", alignItems: "center", gap: "24px", marginBottom: "28px", marginTop: "10px" }}>
-                    {/* Icon */}
-                    <div style={{
-                      background: "linear-gradient(135deg, #0056b3, #0088ff)",
-                      width: "60px",
-                      height: "60px",
-                      borderRadius: "14px",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      flexShrink: 0,
-                      boxShadow: "0 8px 20px rgba(0, 86, 179, 0.25)"
-                    }}>
-                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
-                        <polyline points="14 2 14 8 20 8"/>
-                        <line x1="16" y1="13" x2="8" y2="13"/>
-                        <line x1="16" y1="17" x2="8" y2="17"/>
-                        <line x1="10" y1="9" x2="8" y2="9"/>
-                      </svg>
-                    </div>
-                    {/* Title */}
-                    <h3 style={{ fontSize: "1.45rem", fontWeight: "800", color: "var(--dark)", margin: 0, lineHeight: "1.3", letterSpacing: "-0.2px" }}>
-                      Emergency Contacts & Next of Kin
-                    </h3>
-                  </div>
-
-                  {/* Description */}
-                  <p style={{ color: "var(--gray-700)", fontSize: "1rem", lineHeight: "1.65", marginBottom: "30px" }}>
-                    In case of accident or emergency, Volunteer Sri Lanka Project needs to have the contact names and addresses of your next of kin.
-                  </p>
-                </div>
-
-                {/* Action Button */}
-                <div>
-                  <a
-                    className="action-btn download-btn"
-                    href="/downloads/Volunteer_Next_of_Kin_Form.docx"
-                    download="Volunteer_Next_of_Kin_Form.docx"
-                    onClick={(e) => e.stopPropagation()} // Avoid triggering parent div click download twice
-                    style={{
-                      backgroundColor: "#0056b3",
-                      color: "var(--white)",
-                      padding: "14px 32px",
-                      fontSize: "0.95rem",
-                      fontWeight: "700",
-                      borderRadius: "50px",
-                      cursor: "pointer",
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "10px",
-                      textDecoration: "none",
-                      boxShadow: "0 4px 15px rgba(0, 86, 179, 0.25)"
-                    }}
-                    onMouseEnter={(e) => e.currentTarget.style.backgroundColor = "#004085"}
-                    onMouseLeave={(e) => e.currentTarget.style.backgroundColor = "#0056b3"}
-                  >
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                      <polyline points="7 10 12 15 17 10"/>
-                      <line x1="12" y1="15" x2="12" y2="3"/>
-                    </svg>
-                    Download Form
-                  </a>
-                </div>
+          <main className="ap-layout">
+            {/* Apply Now — volunteer application form (sent via Gmail API, see /api/inquiry) */}
+            <section id="apply-now" className="ap-form-card" aria-labelledby="apply-now-title">
+              <div className="ap-form-head">
+                <h2 id="apply-now-title">Apply Now</h2>
+                <p>Complete this form to begin your volunteer journey with us.</p>
               </div>
-            </div>
-
-            {/* Apply Now — inquiry form (sent via Gmail API, see /api/inquiry) */}
-            <section id="apply-now" style={{ marginTop: "80px", textAlign: "center" }}>
-              <h2 className="section-title">Apply Now</h2>
-              <p className="section-subtitle">
-                Tell us about yourself, your dates and which project interests you — we&apos;ll reply by email with the next steps.
-              </p>
-              <div className="rs-form-card" style={{ maxWidth: "760px", marginTop: 0, textAlign: "left" }}>
-                <InquiryForm defaultSubject="Volunteer application" />
-              </div>
+              <ApplicationForm />
             </section>
+
+            <aside className="ap-side">
+              {/* Next of Kin download */}
+              <div className="ap-side-card">
+                <div className="ap-side-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                  </svg>
+                </div>
+                <h3>Emergency Contacts &amp; Next of Kin</h3>
+                <p>
+                  In case of accident or emergency, Volunteer Sri Lanka Project needs the contact names and addresses of your next of kin.
+                </p>
+                <a className="ap-download" href="/downloads/Volunteer_Next_of_Kin_Form.docx" download="Volunteer_Next_of_Kin_Form.docx">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  Download Form
+                  <span className="ap-filetype">.docx</span>
+                </a>
+              </div>
+
+              {/* Help */}
+              <div className="ap-side-card ap-help">
+                <h3>Have a question first?</h3>
+                <p>Not sure which project suits you, or want to check dates? Send us a quick message.</p>
+                <Link href="/contact" className="ap-help-link">
+                  Contact us →
+                </Link>
+              </div>
+            </aside>
           </main>
         </div>
 
