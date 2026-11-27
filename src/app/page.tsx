@@ -107,7 +107,7 @@ export default function Home() {
       </section>
 
       {/* Why Join DIWASI (Foundational Pillars) */}
-      <section className="section-container">
+      <section className="section-container band">
         <h2 className="section-title reveal">Why Join With Us?</h2>
         <p className="section-subtitle reveal">Our three foundational pillars of sustainable, impactful volunteer travel</p>
         

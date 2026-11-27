@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Outfit, Inter } from "next/font/google";
+import ScrollMotion from "@/components/ScrollMotion";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -81,6 +82,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <ScrollMotion />
         {children}
       </body>
     </html>

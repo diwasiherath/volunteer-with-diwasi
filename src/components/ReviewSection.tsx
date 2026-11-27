@@ -75,10 +75,20 @@ export default function ReviewSection({ limit = 3 }: ReviewSectionProps) {
           ))}
         </div>
       ) : (
-        <p className="rs-empty">No reviews yet. Be the first to share your experience!</p>
+        !showForm && (
+          <div className="rs-empty-card">
+            <div className="rs-empty-stars" aria-hidden="true">★★★★★</div>
+            <p>No reviews yet. Be the first to share your experience!</p>
+            <div className="rs-actions">
+              <button type="button" className="btn-primary" onClick={() => setShowForm(true)}>
+                Write a Review
+              </button>
+            </div>
+          </div>
+        )
       )}
 
-      <div className="rs-actions">
+      <div className="rs-actions" hidden={!loading && shown.length === 0}>
         {!showForm && (
           <button type="button" className="btn-primary" onClick={() => setShowForm(true)}>
             Write a Review

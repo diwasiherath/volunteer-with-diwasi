@@ -91,8 +91,10 @@ export default function Footer() {
         <style dangerouslySetInnerHTML={{__html: `
           .site-footer {
             position: relative;
-            background: linear-gradient(180deg, #1C2833 0%, #111a24 100%);
-            border-top: 6px solid var(--primary);
+            background:
+              radial-gradient(700px 300px at 100% 0%, rgba(255, 191, 0, 0.12), transparent 70%),
+              linear-gradient(180deg, #006666 0%, #0a4f4f 100%);
+            border-top: 6px solid var(--accent);
             padding-top: 80px;
             overflow: hidden;
           }

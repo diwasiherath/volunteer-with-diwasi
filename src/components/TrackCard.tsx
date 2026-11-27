@@ -27,7 +27,7 @@ export default function TrackCard({
         {tag && <span className="project-tag">{tag}</span>}
         <h4>{title}</h4>
         <p>{description}</p>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "auto", paddingTop: "15px" }}>
+        <div className="track-card-actions">
           <Link href={link} className="project-link">
             View Project Track &rarr;
           </Link>

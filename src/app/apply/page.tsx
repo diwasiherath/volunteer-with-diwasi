@@ -319,7 +319,7 @@ export default function ApplicationWizard() {
             style={{
               background: "none",
               border: "none",
-              color: "#0056b3",
+              color: "var(--primary)",
               fontSize: "1rem",
               fontWeight: "700",
               cursor: "pointer",
@@ -331,11 +331,11 @@ export default function ApplicationWizard() {
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.transform = "translateX(-4px)";
-              e.currentTarget.style.color = "#004085";
+              e.currentTarget.style.color = "var(--primary-hover)";
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.transform = "translateX(0)";
-              e.currentTarget.style.color = "#0056b3";
+              e.currentTarget.style.color = "var(--primary)";
             }}
           >
             ← Back to Available Applications
@@ -388,7 +388,7 @@ export default function ApplicationWizard() {
             style={{
               background: "none",
               border: "none",
-              color: "#0056b3",
+              color: "var(--primary)",
               fontSize: "1rem",
               fontWeight: "600",
               cursor: "pointer",

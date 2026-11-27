@@ -57,7 +57,7 @@ export default function ContactPage() {
           border-color: #10b981;
         }
         .card-blue:hover {
-          border-color: #0056b3;
+          border-color: var(--primary);
         }
 
         /* Icon Circles */
@@ -85,7 +85,7 @@ export default function ContactPage() {
           box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
         }
         .circle-blue {
-          background: linear-gradient(135deg, #3b82f6, #0056b3);
+          background: linear-gradient(135deg, #3b82f6, var(--primary));
           box-shadow: 0 8px 20px rgba(59, 130, 246, 0.25);
         }
 
@@ -120,12 +120,12 @@ export default function ContactPage() {
           color: #059669;
         }
         .highlight-blue {
-          color: #0056b3;
+          color: var(--primary);
           text-decoration: none;
           transition: color 0.2s ease;
         }
         .highlight-blue:hover {
-          color: #004085;
+          color: var(--primary-hover);
           text-decoration: underline;
         }
 
@@ -149,7 +149,7 @@ export default function ContactPage() {
           color: var(--dark, #111827);
           margin: 0 0 12px 0;
           letter-spacing: -0.5px;
-          background: linear-gradient(135deg, var(--dark, #111827) 30%, #0056b3 90%);
+          background: linear-gradient(135deg, var(--dark, #111827) 30%, var(--primary) 90%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
         }
@@ -182,7 +182,7 @@ export default function ContactPage() {
           box-shadow: 0 25px 50px rgba(0, 0, 0, 0.08);
         }
         .manager-card.card-blue:hover {
-          border-color: rgba(0, 86, 179, 0.5);
+          border-color: rgba(0, 128, 128, 0.5);
         }
         .manager-card.card-green:hover {
           border-color: rgba(16, 185, 129, 0.5);
@@ -243,7 +243,7 @@ export default function ContactPage() {
         }
 
         .badge-blue {
-          background: linear-gradient(135deg, #3b82f6, #0056b3);
+          background: linear-gradient(135deg, #3b82f6, var(--primary));
           box-shadow: 0 4px 10px rgba(59, 130, 246, 0.2);
         }
 
@@ -279,15 +279,15 @@ export default function ContactPage() {
         }
 
         .button-blue {
-          color: #0056b3;
-          border: 2px solid #0056b3;
+          color: var(--primary);
+          border: 2px solid var(--primary);
         }
 
         .button-blue:hover {
-          background-color: #0056b3;
+          background-color: var(--primary);
           color: #ffffff;
           transform: translateY(-2px);
-          box-shadow: 0 4px 12px rgba(0, 86, 179, 0.25);
+          box-shadow: 0 4px 12px rgba(0, 128, 128, 0.25);
         }
 
         .manager-description {
@@ -310,7 +310,7 @@ export default function ContactPage() {
           color: var(--dark, #111827);
           margin: 0 0 12px 0;
           letter-spacing: -0.5px;
-          background: linear-gradient(135deg, var(--dark, #111827) 30%, #0056b3 90%);
+          background: linear-gradient(135deg, var(--dark, #111827) 30%, var(--primary) 90%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
         }
@@ -326,16 +326,16 @@ export default function ContactPage() {
         }
         .dashboard-card:hover {
           transform: translateY(-8px) scale(1.015);
-          box-shadow: 0 25px 50px rgba(0, 86, 179, 0.12), 0 1px 3px rgba(0, 86, 179, 0.04) !important;
-          border-color: #0056b3 !important;
+          box-shadow: 0 25px 50px rgba(0, 128, 128, 0.12), 0 1px 3px rgba(0, 128, 128, 0.04) !important;
+          border-color: var(--primary) !important;
         }
         .action-btn {
           transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
         }
         .action-btn:hover {
-          background-color: #004085 !important;
+          background-color: var(--primary-hover) !important;
           transform: translateY(-2px);
-          box-shadow: 0 6px 18px rgba(0, 86, 179, 0.3) !important;
+          box-shadow: 0 6px 18px rgba(0, 128, 128, 0.3) !important;
         }
         .action-btn svg {
           transition: transform 0.2s ease;
@@ -372,7 +372,7 @@ export default function ContactPage() {
           left: "5%",
           width: "450px",
           height: "450px",
-          background: "radial-gradient(circle, rgba(0, 86, 179, 0.06) 0%, rgba(255, 255, 255, 0) 70%)",
+          background: "radial-gradient(circle, rgba(0, 128, 128, 0.06) 0%, rgba(255, 255, 255, 0) 70%)",
           zIndex: -1,
           pointerEvents: "none"
         }} />
@@ -388,10 +388,10 @@ export default function ContactPage() {
         }} />
 
         <div className="page-header" style={{ textAlign: "center", padding: "80px 20px 40px", position: "relative" }}>
-          <span className="header-label" style={{ fontSize: "11px", fontWeight: "700", letterSpacing: "2px", color: "#0056b3", textTransform: "uppercase", marginBottom: "8px", display: "inline-block" }}>
+          <span className="header-label" style={{ fontSize: "11px", fontWeight: "700", letterSpacing: "2px", color: "var(--primary)", textTransform: "uppercase", marginBottom: "8px", display: "inline-block" }}>
             Get In Touch
           </span>
-          <h1 style={{ fontSize: "2.8rem", fontWeight: "800", marginBottom: "16px", letterSpacing: "-0.5px", background: "linear-gradient(135deg, var(--dark, #111827) 30%, #0056b3 90%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+          <h1 style={{ fontSize: "2.8rem", fontWeight: "800", marginBottom: "16px", letterSpacing: "-0.5px", background: "linear-gradient(135deg, var(--dark, #111827) 30%, var(--primary) 90%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
             Contact Volunteer Sri Lanka
           </h1>
           <p style={{ maxWidth: "780px", margin: "0 auto", color: "var(--gray-600)", fontSize: "1.15rem", lineHeight: "1.65", fontWeight: "400" }}>
@@ -479,7 +479,7 @@ export default function ContactPage() {
                 </div>
                 <div className="manager-info">
                   <div className="manager-header-row">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0056b3" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
                       <circle cx="12" cy="7" r="4" />
                     </svg>
